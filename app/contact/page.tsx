@@ -34,7 +34,7 @@ export default function ContactPage() {
 
               <div className="p-6 bg-blue-50 border border-blue-200 rounded-lg">
                 <p className="text-sm text-blue-800">
-                  We'd love to hear from you! Whether you have questions, feedback, or just want to say "Pyt med det!" - feel free to reach out.
+                  We&apos;d love to hear from you! Whether you have questions, feedback, or just want to say &quot;Pyt med det!&quot; - feel free to reach out.
                 </p>
               </div>
             </div>

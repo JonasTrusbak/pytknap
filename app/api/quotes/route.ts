@@ -14,7 +14,7 @@ const defaultQuotes = [
 ];
 
 // In-memory storage for quotes (used when Supabase is not configured)
-let quotes = [...defaultQuotes];
+const quotes = [...defaultQuotes];
 
 // GET - Fetch all quotes
 export async function GET() {

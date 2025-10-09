@@ -29,7 +29,7 @@ export default function SettingsPage() {
     setEmail(userEmail || '');
     setIsAuthenticated(true);
     setIsLoading(false);
-  }, []);
+  }, [router]);
 
   const handlePasswordChange = (e: React.FormEvent) => {
     e.preventDefault();

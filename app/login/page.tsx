@@ -36,7 +36,7 @@ export default function LoginPage() {
       } else {
         setError(t('wrongCredentials'));
       }
-    } catch (err) {
+    } catch {
       setError(t('wrongCredentials'));
     } finally {
       setLoading(false);

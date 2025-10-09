@@ -32,7 +32,7 @@ export default function UploadPage() {
     setIsAuthenticated(true);
     setIsLoading(false);
     fetchQuotes();
-  }, []);
+  }, [router]);
 
   const fetchQuotes = async () => {
     try {
@@ -82,11 +82,6 @@ export default function UploadPage() {
     } catch (error) {
       console.error('Error deleting quote:', error);
     }
-  };
-
-  const handleLogout = () => {
-    localStorage.removeItem('auth_token');
-    router.push('/');
   };
 
   if (isLoading) {

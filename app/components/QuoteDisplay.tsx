@@ -22,7 +22,7 @@ export default function QuoteDisplay({ quote }: QuoteDisplayProps) {
           url: window.location.href,
         });
         return;
-      } catch (err) {
+      } catch {
         // User cancelled or share failed, fall through to copy
         console.log('Share cancelled or failed');
       }
@@ -33,7 +33,7 @@ export default function QuoteDisplay({ quote }: QuoteDisplayProps) {
       await navigator.clipboard.writeText(quote);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
-    } catch (err) {
+    } catch {
       alert('Kunne ikke kopiere tekst');
     }
   };

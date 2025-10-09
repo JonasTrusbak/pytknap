@@ -24,10 +24,10 @@ export default function Sidebar() {
       const userLanguageKey = `language_${email}`;
       const savedLanguage = localStorage.getItem(userLanguageKey);
       if (savedLanguage && savedLanguage !== language) {
-        setLanguage(savedLanguage as any);
+        setLanguage(savedLanguage as 'da' | 'en' | 'de' | 'fr' | 'zh');
       }
     }
-  }, []);
+  }, [language, setLanguage]);
 
   const handleLogout = () => {
     localStorage.removeItem('auth_token');
@@ -169,7 +169,7 @@ export default function Sidebar() {
             <div className="text-xs text-gray-400 mb-2">{t('language')}</div>
             <select
               value={language}
-              onChange={(e) => setLanguage(e.target.value as any)}
+              onChange={(e) => setLanguage(e.target.value as 'da' | 'en' | 'de' | 'fr' | 'zh')}
               className="w-full bg-gray-700 text-white px-3 py-2 rounded-lg border border-gray-600 focus:outline-none focus:border-red-500 transition-colors"
             >
               <option value="da">🇩🇰 Dansk</option>

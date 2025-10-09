@@ -24,7 +24,7 @@ export default function SuggestionsPage() {
     setIsAuthenticated(true);
     setIsLoading(false);
     fetchQuotes();
-  }, []);
+  }, [router]);
 
   const fetchQuotes = async () => {
     try {
