@@ -19,7 +19,7 @@ const quotes = [...defaultQuotes];
 // GET - Fetch all quotes
 export async function GET() {
   try {
-    if (isSupabaseConfigured) {
+    if (isSupabaseConfigured && supabase) {
       const { data, error } = await supabase
         .from('quotes')
         .select('*')
@@ -52,7 +52,7 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'Invalid quote' }, { status: 400 });
     }
 
-    if (isSupabaseConfigured) {
+    if (isSupabaseConfigured && supabase) {
       const { error } = await supabase
         .from('quotes')
         .insert([{ text: quote.trim() }]);
@@ -81,7 +81,7 @@ export async function DELETE(request: Request) {
   try {
     const { index } = await request.json();
 
-    if (isSupabaseConfigured) {
+    if (isSupabaseConfigured && supabase) {
       // Get all quotes to find the one at the given index
       const { data: supabaseQuotes, error: fetchError } = await supabase
         .from('quotes')

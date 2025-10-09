@@ -11,7 +11,7 @@ export async function POST(request: Request) {
   try {
     const { email, password } = await request.json();
 
-    if (isSupabaseConfigured) {
+    if (isSupabaseConfigured && supabase) {
       // Use Supabase Auth
       const { data, error } = await supabase.auth.signInWithPassword({
         email,
