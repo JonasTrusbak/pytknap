@@ -68,8 +68,8 @@ export default function QuoteDisplay({ quote }: QuoteDisplayProps) {
   };
 
   return (
-    <div className="bg-white rounded-2xl shadow-2xl p-8 max-w-2xl w-full animate-fade-in">
-      <p className="text-xl md:text-2xl text-gray-800 italic mb-8 text-center leading-relaxed">
+    <div className="bg-white rounded-2xl shadow-2xl p-4 sm:p-8 max-w-2xl w-full animate-fade-in">
+      <p className="text-lg sm:text-xl md:text-2xl text-gray-800 italic mb-6 sm:mb-8 text-center leading-relaxed break-words">
         {quote}
       </p>
 

@@ -49,12 +49,12 @@ export default function Home() {
   };
 
   return (
-    <div className="flex min-h-screen bg-gradient-to-b from-sky-200 to-white">
+    <div className="flex min-h-screen bg-gradient-to-b from-sky-200 to-white overflow-x-hidden">
       <Sidebar />
 
-      <main className="flex-1 flex p-8 md:ml-64">
+      <main className="flex-1 flex p-4 sm:p-8 md:ml-64">
         {/* Main content area */}
-        <div className="flex-1 flex flex-col items-center justify-center">
+        <div className="flex-1 flex flex-col items-center justify-center max-w-full">
           <div className="mb-12">
             <PytButton onClick={handleButtonClick} />
           </div>
