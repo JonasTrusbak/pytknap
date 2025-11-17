@@ -23,12 +23,18 @@
 
 ## Step 4: Configure Your App
 
-1. Open `.env.local` in your project
-2. Replace `your_adsense_id_here` with your Publisher ID:
-   ```env
-   NEXT_PUBLIC_GOOGLE_ADSENSE_ID=ca-pub-1234567890123456
+1. If `.env.local` doesn't exist, copy the example:
+   ```bash
+   cp .env.local.example .env.local
    ```
-3. Save the file
+
+2. Open `.env.local` and update your Publisher ID:
+   ```env
+   NEXT_PUBLIC_GOOGLE_ADSENSE_ID=pub-1234567890123456
+   ```
+   Note: Use format `pub-1234567890123456` (not `ca-pub-`)
+
+3. Save the file (ad slot IDs will be added in Step 6)
 4. Restart your development server: `npm run dev`
 
 ## Step 5: Create Ad Units
@@ -45,20 +51,20 @@
    - **Pytknap Sidebar Middle**
    - **Pytknap Sidebar Bottom**
 
-## Step 6: Update Ad Slots in Code
+## Step 6: Update Ad Slots in Environment Variables
 
-Open `app/page.tsx` and replace the placeholder ad slot IDs:
+Open `.env.local` and add your three ad slot IDs:
 
-```typescript
-// Line 74 - Top ad
-adSlot="YOUR_FIRST_AD_SLOT_ID"
-
-// Line 84 - Middle ad
-adSlot="YOUR_SECOND_AD_SLOT_ID"
-
-// Line 94 - Bottom ad
-adSlot="YOUR_THIRD_AD_SLOT_ID"
+```env
+NEXT_PUBLIC_ADSENSE_SLOT_1=1234567890
+NEXT_PUBLIC_ADSENSE_SLOT_2=0987654321
+NEXT_PUBLIC_ADSENSE_SLOT_3=1122334455
 ```
+
+**Important:**
+- Use just the numeric ID (e.g., `1234567890`)
+- Don't include quotes or extra characters
+- Save the file and restart your dev server
 
 ## Step 7: Verify Your Site
 
@@ -99,22 +105,45 @@ Make sure your site complies:
 
 ## Troubleshooting
 
+### Development Mode Debugging
+The app now shows helpful error messages in development mode (localhost):
+- **Yellow warning boxes** appear where ads should be if configuration is missing
+- Check browser console for detailed AdSense warnings
+- These warnings only show in development, not in production
+
 ### Ads not showing:
-1. Check if AdSense account is approved
-2. Verify `NEXT_PUBLIC_GOOGLE_ADSENSE_ID` in `.env.local`
-3. Make sure site is deployed to production
-4. Check browser console for errors
-5. Wait 24-48 hours after deployment
+1. **Check environment variables:**
+   - Verify `NEXT_PUBLIC_GOOGLE_ADSENSE_ID` is set in `.env.local`
+   - Verify all three `NEXT_PUBLIC_ADSENSE_SLOT_*` variables are set
+   - Restart dev server after changing `.env.local`: `npm run dev`
+
+2. **Check AdSense account status:**
+   - Account must be approved by Google (takes 1-3 days)
+   - Site must be added to your AdSense account
+   - Check AdSense dashboard for approval status
+
+3. **Production deployment:**
+   - Ads won't show on localhost
+   - Must deploy to production (Vercel, etc.)
+   - Add environment variables to your hosting platform
+   - Wait 24-48 hours after first deployment
+
+4. **Browser console:**
+   - Open Developer Tools (F12)
+   - Check Console tab for AdSense errors
+   - Look for 403 errors or script loading issues
 
 ### Blank ad spaces:
-- Normal during review period
-- Google is crawling your site
-- Ads will appear after approval
+- **Normal during review period** - Google is crawling your site
+- **Account pending approval** - Ads appear after approval
+- **Low traffic** - AdSense may not fill all ad slots initially
+- **Ad blockers** - Disable to test (but never click your own ads!)
 
-### Console errors:
-- Check that ad slot IDs are correct
-- Verify AdSense script is loading
-- Clear browser cache and reload
+### Configuration errors:
+- **"AdSense ID not configured"** - Set `NEXT_PUBLIC_GOOGLE_ADSENSE_ID` in `.env.local`
+- **"Ad slot ID not configured"** - Set `NEXT_PUBLIC_ADSENSE_SLOT_1/2/3` in `.env.local`
+- **Placeholder IDs warning** - Replace `your_*_ad_slot_id` with real IDs
+- Clear browser cache and hard reload (Ctrl+Shift+R / Cmd+Shift+R)
 
 ## Revenue Optimization Tips
 

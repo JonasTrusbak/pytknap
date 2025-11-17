@@ -71,7 +71,7 @@ export default function Home() {
             <div className="bg-white rounded-lg shadow-lg p-4">
               <p className="text-xs text-gray-500 text-center mb-2">Advertisement</p>
               <AdBanner
-                adSlot="1234567890"
+                adSlot={process.env.NEXT_PUBLIC_ADSENSE_SLOT_1 || ""}
                 adFormat="vertical"
                 fullWidthResponsive={false}
               />
@@ -81,7 +81,7 @@ export default function Home() {
             <div className="bg-white rounded-lg shadow-lg p-4">
               <p className="text-xs text-gray-500 text-center mb-2">Advertisement</p>
               <AdBanner
-                adSlot="1234567891"
+                adSlot={process.env.NEXT_PUBLIC_ADSENSE_SLOT_2 || ""}
                 adFormat="vertical"
                 fullWidthResponsive={false}
               />
@@ -91,7 +91,7 @@ export default function Home() {
             <div className="bg-white rounded-lg shadow-lg p-4">
               <p className="text-xs text-gray-500 text-center mb-2">Advertisement</p>
               <AdBanner
-                adSlot="1234567892"
+                adSlot={process.env.NEXT_PUBLIC_ADSENSE_SLOT_3 || ""}
                 adFormat="vertical"
                 fullWidthResponsive={false}
               />
